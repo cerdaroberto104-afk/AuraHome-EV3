@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // La app solo LEE y solo si inició sesión (Firebase Auth).
+    // Nadie puede escribir desde el cliente: solo el puente (Admin SDK) escribe.
+    match /{document=**} {
+      allow read:  if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

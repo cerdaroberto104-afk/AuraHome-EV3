@@ -1,0 +1,13 @@
+# Secretos: NUNCA subir
+esp32/aurahome_esp32/secrets.h
+puente/.env
+puente/serviceAccountKey.json
+puente/cola_pendiente.jsonl
+android/local.properties
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+.idea/
+*.iml
+__pycache__/

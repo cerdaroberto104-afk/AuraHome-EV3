@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "AuraHome - TI3042 - Roberto Cerda",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -110, "left": 180, "attrs": { "temperature": "24", "humidity": "55" } },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 40, "left": 250, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -110, "left": -150, "attrs": { "color": "yellow", "label": "Rele/Luz" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -60, "left": -150, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": -110, "left": -250, "attrs": { "color": "red", "label": "Alarma local" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -60, "left": -250, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 110, "left": -200, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": 150, "left": 60, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "red", [] ],
+    [ "esp:GND.1", "dht1:GND", "black", [] ],
+    [ "esp:D4", "dht1:SDA", "green", [] ],
+    [ "esp:3V3", "gas1:VCC", "red", [] ],
+    [ "esp:GND.1", "gas1:GND", "black", [] ],
+    [ "esp:D34", "gas1:AOUT", "purple", [] ],
+    [ "esp:D26", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "esp:GND.1", "led1:C", "black", [] ],
+    [ "esp:D2", "r2:1", "blue", [] ],
+    [ "r2:2", "led2:A", "blue", [] ],
+    [ "esp:GND.1", "led2:C", "black", [] ],
+    [ "esp:D25", "bz1:2", "orange", [] ],
+    [ "esp:GND.1", "bz1:1", "black", [] ],
+    [ "esp:D18", "servo1:PWM", "orange", [] ],
+    [ "esp:VIN", "servo1:V+", "red", [] ],
+    [ "esp:GND.1", "servo1:GND", "black", [] ]
+  ],
+  "dependencies": {}
+}
